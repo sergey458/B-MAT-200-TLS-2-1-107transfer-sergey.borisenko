@@ -7,8 +7,35 @@ ac = len(av)
 
 if (ac == 2):
 	if av[1] == "-h":
-			print("USAGE\n\t./107transfer [num den]*\n\nDESCRIPTION\n\tnum\tpolynomial numerator defined by its coefficients\n\tden\tpolynomial denominator defined by its coefficients")
+			print("USAGE\n\t./{proj} {args}\n\nDESCRIPTION\n\t{d}\t{description}")
 			sys.exit(0)
-	sys.exit(84)
-if (ac < 3):
-	sys.exit(84)
+
+def transfer(num, den):
+	num = sys.argv[1]
+	den = sys.argv[2]
+	p = 0
+	x = 0.000
+	s_num = 0
+	s_den = 0
+	result = 0
+	while (x < 1.001):
+		for i in range(len(num)):
+			if (num[i] != '*'):
+				s_num = s_num + int(num[i])*x**p
+				p += 1
+		p = 0
+		for i in range(len(den)):
+			if (den[i] != '*'):
+				s_den = s_den + int(den[i])*x**p
+				p += 1
+		if (s_den == 0 or s_num == 0):
+			result = 0
+		if (s_den != 0 and s_num != 0):
+			result = s_num / s_den
+		print("{ante:.3f} -> {image:.5f}".format(ante = x, image = result))
+		x = x + 0.001
+		p = 0
+		s_num = 0
+		s_den = 0
+
+transfer(sys.argv[1], sys.argv[2])
