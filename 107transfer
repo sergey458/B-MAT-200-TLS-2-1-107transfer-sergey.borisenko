@@ -1,0 +1,11 @@
+#!/usr/bin/python
+
+import sys
+
+av = sys.argv
+ac = len(av)
+
+if (ac == 2):
+	if av[1] == "-h":
+			print("USAGE\n\t./{proj} {args}\n\nDESCRIPTION\n\t{d}\t{description}")
+			sys.exit(0)
