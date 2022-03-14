@@ -1,9 +1,17 @@
 #!/usr/bin/python
 
+from posixpath import split
 import sys
 
 av = sys.argv
 ac = len(av)
+ave = []
+
+for i in range(ac - 1):
+	i+=1
+	for j in range(len(av[i])) :
+		if (av[i][j] != '*'):
+			ave.append(av[i][j])
 
 if (ac == 2):
 	if av[1] == "-h":
@@ -13,10 +21,7 @@ if (ac == 2):
 if (ac < 3):
 	sys.exit(84)
 
-
 def transfer(num, den):
-	num = sys.argv[1]
-	den = sys.argv[2]
 	p = 0
 	x = 0.000
 	s_num = 0
@@ -32,14 +37,22 @@ def transfer(num, den):
 			if (den[i] != '*'):
 				s_den = s_den + int(den[i])*x**p
 				p += 1
-		if (s_den == 0 or s_num == 0):
-			result = 0
-		if (s_den != 0 and s_num != 0):
+		if (s_den == 0):
+			sys.exit(84)
+		else :
 			result = s_num / s_den
 		print("{ante:.3f} -> {image:.5f}".format(ante = x, image = result))
 		x = x + 0.001
 		p = 0
 		s_num = 0
 		s_den = 0
+
+if (ac == 3) :
+	for i in range (len(ave)):
+		if (i != 0):
+			try:
+				float(ave[i])
+			except ValueError as e:
+				sys.exit(84)
 	
 	transfer(sys.argv[1], sys.argv[2])
