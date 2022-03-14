@@ -13,7 +13,6 @@ if (ac == 2):
 if (ac < 3):
 	sys.exit(84)
 
-
 def transfer(num, den):
 	num = sys.argv[1]
 	den = sys.argv[2]
@@ -42,4 +41,10 @@ def transfer(num, den):
 		s_num = 0
 		s_den = 0
 
+for i in range (ac):
+		if (i != 0):
+			try:
+				float(av[i])
+			except ValueError as e:
+				sys.exit(84)
 transfer(sys.argv[1], sys.argv[2])
