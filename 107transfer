@@ -7,8 +7,12 @@ ac = len(av)
 
 if (ac == 2):
 	if av[1] == "-h":
-			print("USAGE\n\t./{proj} {args}\n\nDESCRIPTION\n\t{d}\t{description}")
+			print("USAGE\n\t./107transfer [num den]*\n\nDESCRIPTION\n\tnum\tpolynomial numerator defined by its coefficients\n\tden\tpolynomial denominator defined by its coefficients")
 			sys.exit(0)
+	sys.exit(84)
+if (ac < 3):
+	sys.exit(84)
+
 
 def transfer(num, den):
 	num = sys.argv[1]
